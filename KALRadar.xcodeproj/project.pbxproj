@@ -1,0 +1,384 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00000000000000000000000B /* Flight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000A /* Flight.swift */; };
+		000000000000000000000011 /* KERadarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000010 /* KERadarApp.swift */; };
+		000000000000000000000015 /* RadarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000014 /* RadarStore.swift */; };
+		000000000000000000000017 /* RadarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000016 /* RadarView.swift */; };
+		00000000000000000000001D /* SharedRadar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001C /* SharedRadar.swift */; };
+		000000000000000000000020 /* FlightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001F /* FlightTests.swift */; };
+		000000000000000000000026 /* KALRadar/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000025 /* KALRadar/PrivacyInfo.xcprivacy */; };
+		000000000000000000000028 /* KALRadar/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000027 /* KALRadar/Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		000000000000000000000034 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000006;
+			remoteInfo = KERadar;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000008 /* KERadar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = KERadar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000009 /* KERadarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = KERadarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		00000000000000000000000A /* Flight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Flight.swift; sourceTree = "<group>"; };
+		000000000000000000000010 /* KERadarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KERadarApp.swift; sourceTree = "<group>"; };
+		000000000000000000000014 /* RadarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadarStore.swift; sourceTree = "<group>"; };
+		000000000000000000000016 /* RadarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadarView.swift; sourceTree = "<group>"; };
+		00000000000000000000001C /* SharedRadar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedRadar.swift; sourceTree = "<group>"; };
+		00000000000000000000001F /* FlightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightTests.swift; sourceTree = "<group>"; };
+		000000000000000000000025 /* KALRadar/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = KALRadar/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
+		000000000000000000000027 /* KALRadar/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = KALRadar/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		88DC050230B5452200CF84E1 /* KAL-Radar-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "KAL-Radar-Info.plist"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000024 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000002A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				88DC050230B5452200CF84E1 /* KAL-Radar-Info.plist */,
+				000000000000000000000003 /* KALRadar */,
+				000000000000000000000004 /* KALRadarTests */,
+				000000000000000000000005 /* Products */,
+				88785E6430A2DF280092F057 /* Recovered References */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000003 /* KALRadar */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000000A /* Flight.swift */,
+				000000000000000000000010 /* KERadarApp.swift */,
+				000000000000000000000014 /* RadarStore.swift */,
+				000000000000000000000016 /* RadarView.swift */,
+				00000000000000000000001C /* SharedRadar.swift */,
+			);
+			path = KALRadar;
+			sourceTree = "<group>";
+		};
+		000000000000000000000004 /* KALRadarTests */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000001F /* FlightTests.swift */,
+			);
+			path = KALRadarTests;
+			sourceTree = "<group>";
+		};
+		000000000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000008 /* KERadar.app */,
+				000000000000000000000009 /* KERadarTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		88785E6430A2DF280092F057 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000025 /* KALRadar/PrivacyInfo.xcprivacy */,
+				000000000000000000000027 /* KALRadar/Assets.xcassets */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000006 /* KAL Radar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000030 /* Build configuration list for PBXNativeTarget "KAL Radar" */;
+			buildPhases = (
+				00000000000000000000001E /* Sources */,
+				000000000000000000000024 /* Frameworks */,
+				000000000000000000000029 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "KAL Radar";
+			productName = KERadar;
+			productReference = 000000000000000000000008 /* KERadar.app */;
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000000007 /* KERadarTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000033 /* Build configuration list for PBXNativeTarget "KERadarTests" */;
+			buildPhases = (
+				000000000000000000000023 /* Sources */,
+				00000000000000000000002A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				000000000000000000000035 /* PBXTargetDependency */,
+			);
+			name = KERadarTests;
+			productName = KERadarTests;
+			productReference = 000000000000000000000009 /* KERadarTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					000000000000000000000006 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					000000000000000000000007 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 000000000000000000000006;
+					};
+				};
+			};
+			buildConfigurationList = 00000000000000000000002D /* Build configuration list for PBXProject "KALRadar" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ko;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ko,
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000000002;
+			productRefGroup = 000000000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000006 /* KAL Radar */,
+				000000000000000000000007 /* KERadarTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000029 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000026 /* KALRadar/PrivacyInfo.xcprivacy in Resources */,
+				000000000000000000000028 /* KALRadar/Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		00000000000000000000001E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000000B /* Flight.swift in Sources */,
+				000000000000000000000011 /* KERadarApp.swift in Sources */,
+				000000000000000000000015 /* RadarStore.swift in Sources */,
+				000000000000000000000017 /* RadarView.swift in Sources */,
+				00000000000000000000001D /* SharedRadar.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000023 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000020 /* FlightTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		000000000000000000000035 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000006 /* KAL Radar */;
+			targetProxy = 000000000000000000000034 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00000000000000000000002B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		00000000000000000000002C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		00000000000000000000002E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 41;
+				DEVELOPMENT_TEAM = A7QB8PT33N;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "KAL-Radar-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Korean Flight Board";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.addvalue.kalradar;
+				PRODUCT_NAME = KERadar;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		00000000000000000000002F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 41;
+				DEVELOPMENT_TEAM = A7QB8PT33N;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "KAL-Radar-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Korean Flight Board";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.addvalue.kalradar;
+				PRODUCT_NAME = KERadar;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		000000000000000000000031 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.addvalue.kalradar.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KERadar.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/KERadar";
+			};
+			name = Debug;
+		};
+		000000000000000000000032 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.addvalue.kalradar.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KERadar.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/KERadar";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		00000000000000000000002D /* Build configuration list for PBXProject "KALRadar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000002B /* Debug */,
+				00000000000000000000002C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000030 /* Build configuration list for PBXNativeTarget "KAL Radar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000002E /* Debug */,
+				00000000000000000000002F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000033 /* Build configuration list for PBXNativeTarget "KERadarTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000031 /* Debug */,
+				000000000000000000000032 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}

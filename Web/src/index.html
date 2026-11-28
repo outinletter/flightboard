@@ -1,198 +1,136 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081a42"><title>KAL Radar · KAL 호출부호 관측</title><style>/*LEAFLET_CSS*/.searchbox{position:relative;flex:1;min-width:0}.searchbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;pointer-events:none;color:var(--muted)}.searchbox #search{width:100%;padding-left:38px}</style><style>
-:root{color-scheme:light;--bg:#f3f7fa;--panel:#fff;--line:#d5e0e8;--mint:#006956;--muted:#566a7c;--orange:#9a5000}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#172b3a;font:15px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,input{font:inherit}button,a,input{outline-offset:4px}button{cursor:pointer;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 16px}button:hover{border-color:var(--mint)}button:disabled{opacity:.45;cursor:wait}a{color:var(--mint)}header{display:flex;align-items:center;justify-content:space-between;padding:22px 32px;border-bottom:1px solid var(--line);gap:20px}h1{font-size:26px;margin:0;letter-spacing:-1px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--mint);border-radius:50%;color:var(--mint);font-size:25px}.subtitle{font-size:12px;color:var(--muted);margin:6px 0 0}.tools{display:flex;gap:8px;align-items:center}.primary{background:var(--mint);color:#fff;border-color:var(--mint);font-weight:700}.mode{display:flex;background:#e7eff3;padding:4px;border-radius:14px;gap:2px}.mode button{border:0;background:transparent;font-size:12px;padding:9px 13px}.mode button[aria-pressed=true]{background:var(--panel);color:var(--mint)}main{max-width:1640px;margin:auto;padding:26px 32px}.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}.eyebrow{font-size:11px;color:var(--mint);letter-spacing:2px;font-weight:700}h2{font-size:28px;letter-spacing:-.7px;margin:8px 0}.status{display:flex;gap:8px;flex-wrap:wrap}.pill{font-size:12px;padding:8px 11px;background:var(--panel);border:1px solid var(--line);border-radius:100px}.pill:first-child{color:var(--mint)}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px}.mapwrap{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#e5eff4;width:100%;aspect-ratio:4/3;align-self:start}#map{position:absolute;inset:0;height:100%;width:100%}.mapnote{position:absolute;z-index:500;left:16px;top:16px;max-width:260px;background:#fffffff2;padding:14px 16px;border:1px solid #b8cbd6;border-radius:14px;pointer-events:none}.mapnote strong{display:block;font-size:14px}.mapnote small{display:block;margin-top:7px;color:var(--muted);line-height:1.6}.center{position:absolute;right:16px;bottom:34px;z-index:500;padding:10px 14px}.side{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;max-height:580px}.sidehead{padding:20px;border-bottom:1px solid var(--line)}.sidehead h3{margin:0 0 14px;font-size:15px}input{width:100%;background:#f6f9fb;color:#172b3a;border:1px solid #c4d3de;border-radius:10px;padding:12px}.flights{overflow:auto;flex:1}.flight{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:17px 20px}.flight.active{background:#e5f4ef;border-left:3px solid var(--mint)}.flight .plane{color:var(--mint);font-size:22px}.flight strong{display:block}.flight small{display:block;color:var(--muted);margin-top:6px;font-size:11px}.flight .right{margin-left:auto;text-align:right;color:var(--muted);font-size:12px}.empty{padding:48px 22px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}.empty b{display:block;color:#172b3a;margin-bottom:8px}.detail{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;gap:24px}.detail h3{font-size:26px;margin:0 0 8px}.detail p{margin:6px 0;color:var(--muted);font-size:12px}.metrics{display:flex;justify-content:space-around;align-items:center;gap:18px}.metrics span{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}.metrics strong{font-size:24px}.metrics small{font-size:12px;margin-left:4px;color:var(--muted)}.notice{display:none;color:var(--orange);background:#fff2df;padding:13px 16px;border-radius:12px;margin-bottom:18px;font-size:13px;line-height:1.6}.notice.visible{display:block}footer{display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px;margin:22px 0;line-height:1.8}dialog{width:min(650px,92vw);max-height:85vh;overflow:auto;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:20px;padding:28px;line-height:1.8}dialog::backdrop{background:#0009}dialog h2{font-size:22px}dialog h3{font-size:15px;margin-top:25px}dialog p{font-size:13px;color:#415a6b}.dialogtop{display:flex;justify-content:space-between;align-items:center}.airmarker{background:transparent;border:0;color:#006956;display:grid;place-items:center;filter:drop-shadow(0 1px 1px #fff)}.airmarker svg{width:22px;height:22px;fill:currentColor}.airmarker.selected{background:transparent;color:#b35a00}.airmarker.selected svg{width:27px;height:27px}.leaflet-tooltip{background:#fff;color:#172b3a;border:1px solid #b8cbd6;font-size:10px}.leaflet-container{font:inherit}.leaflet-control-attribution{background:#fffffff2!important;color:#415a6b!important}.leaflet-control-attribution a{color:#006956}.leaflet-control-zoom a{background:#fff;color:#172b3a}.leaflet-bar{border:1px solid #b8cbd6!important}@media(max-width:1000px){header{padding:18px 20px;flex-wrap:wrap}main{padding:22px 20px}.workspace{grid-template-columns:minmax(0,1fr) 290px}.topline{align-items:flex-start;flex-direction:column}.side{height:520px}}@media(max-width:720px){header{gap:16px}.tools{width:100%;justify-content:space-between}.workspace{grid-template-columns:1fr}.side{max-height:330px;height:auto}.detail{grid-template-columns:1fr;padding:20px}.metrics{justify-content:space-between}h2{font-size:24px}footer{flex-direction:column;gap:7px}.mapnote{max-width:220px}.subtitle{font-size:11px}}
-.searchbox{position:relative;flex:1;min-width:0}.searchbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;pointer-events:none;color:var(--muted)}.searchbox #search{width:100%;padding-left:38px}
-:root{--mint-soft:#e5f4ef;--text:#172b3a;--orange-soft:#fff2df}
-.logo{border-radius:12px;background:var(--mint-soft)}
-h1{font-weight:700;letter-spacing:-1.04px}.side,.mapwrap,.detail{border-radius:18px}
-.sidehead{background:var(--mint-soft)}.sidehead h3{color:var(--mint);letter-spacing:2px;font-size:11px}
-.flight{min-height:70px;padding:14px 16px}.flight.active{background:var(--mint-soft)}
-.flight strong,.detail h3,.leaflet-tooltip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.flight strong{letter-spacing:1px}.flight .plane{display:none}.notice{background:var(--orange-soft)}
-.flip-display{display:inline-flex!important;gap:2px;align-items:center;vertical-align:middle;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;font-weight:700;letter-spacing:0;line-height:1.3;color:white!important}
-.flip-tile{display:block!important;position:relative;width:.8em;height:1.3em;perspective:120px;border-radius:3px;overflow:hidden;margin:0!important;color:white!important;font-size:inherit!important}
-.flip-half{position:absolute;left:0;width:100%;height:50%;overflow:hidden;background:var(--text);backface-visibility:hidden;color:white!important;margin:0!important;font-size:inherit!important;transform-style:preserve-3d}
-.flip-half.top{top:0;transform-origin:bottom}.flip-half.bottom{bottom:0;transform-origin:top}
-.flip-half i{position:absolute;left:0;width:100%;height:1.3em;text-align:center;line-height:1.3;font-style:normal}
-.flip-half.top i{top:0}.flip-half.bottom i{bottom:0}
-.flip-tile:after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#0006;z-index:5}
-.flight .flip-display{font-size:14px}.metrics .flip-display{font-size:22px}.pill .flip-display{font-size:14px}
-@media(min-width:1001px){.workspace{grid-template-columns:340px minmax(0,1fr)}.side{grid-column:1;grid-row:1;max-height:none;height:100%;min-height:0}.mapwrap{grid-column:2;grid-row:1}}
-@media(max-width:720px){.tools{gap:6px;flex-wrap:wrap}.tools>button{font-size:12px;padding:10px 12px;white-space:nowrap}.mode{flex:1}.mode button{font-size:11px;padding:9px 8px;white-space:nowrap}.metrics{gap:8px;flex-wrap:wrap}.metrics .flip-display{font-size:18px}}
-
-:root{color-scheme:dark;--bg:#081a42;--panel:#0739b5;--line:#3264cb;--mint:#79e4ff;--mint-soft:#124bc7;--text:#f3f8ff;--muted:#bdd6ff;--orange:#ffd080;--orange-soft:#49351d}
-html,body{min-height:100%;background:var(--bg);color:var(--text)}
-header{background:#062a89}.primary{background:#124bc7;color:var(--text);border-color:var(--line)}
-.mode{background:#081f59}.mode button[aria-pressed=true]{background:#124bc7;color:var(--text)}
-input{background:#082967;color:var(--text);border-color:var(--line)}input::placeholder{color:var(--muted)}
-.flight.active{background:var(--mint-soft)}.empty b,dialog p{color:var(--text)}
-.flip-half{background:#082967}.mapwrap{background:#081f59}
-.leaflet-tooltip,.mapnote{background:#082967;color:var(--text);border-color:var(--line)}
-.leaflet-control-zoom a{background:#082967;color:var(--text)}
-
-.flight{gap:10px;min-height:60px;padding:14px 12px}.flight>div{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
-.flight strong{flex-shrink:0}.flight .flip-display{font-size:18px}.flight small{margin:0;font:600 16px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.flight .right{font-size:13px;flex-shrink:0}.flights{min-height:0}
-
-header .searchbox{flex:0 1 150px;min-width:110px;max-width:150px}header .searchbox #search{padding-top:9px;padding-bottom:9px}header #count{margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:4px}.sidehead h3{margin-bottom:0}
-@media(max-width:720px){header .searchbox{flex-basis:120px;max-width:130px}.tools .mode{flex:0 1 auto}.tools #count{order:9;margin-left:auto}}
-@media(orientation:landscape){.flight{min-height:44px;padding-top:4px;padding-bottom:4px}.sidehead{padding-top:8px;padding-bottom:8px}}
-
-.flights{overflow-y:auto;overflow-x:hidden}.flight{display:flex;align-items:center;gap:10px;min-width:0;width:100%;min-height:44px;padding:7px 10px;text-align:left}.flight.active{border-left:0;box-shadow:inset 3px 0 var(--mint)}
-.flight>div{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:10px;flex:1;min-width:0}.flight small{margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 16px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text)}.flight strong{display:block;min-width:0;letter-spacing:0}.flight .right{position:static;flex:0 0 42px;min-width:0;margin:0;text-align:right;font:500 14px ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(orientation:landscape){.flight{padding-top:5px;padding-bottom:5px}}
-.sidehead h3{display:flex;align-items:baseline;gap:8px}.board-scope{font-size:11px;font-weight:400;letter-spacing:0;color:var(--muted);white-space:nowrap}
-.flight.scheduled{background:#29313c;color:#b5bbc4;cursor:default}.flight.scheduled small,.flight.scheduled .right{color:#b5bbc4}.flight.scheduled .flip-display{filter:grayscale(1);opacity:.8}
-.schedule-divider{padding:5px 10px;background:#29313c;color:#b5bbc4;font-size:10px}
-
-.flight small{font-size:15px}.flight .right{font-size:13px}.detail h3{font-size:27px}.detail p{font-size:13px}.detail .metrics .flip-display{font-size:23px}.detail .metrics span{font-size:12px}.detail .metrics small{font-size:13px}
-@media(max-width:720px){.detail .metrics .flip-display{font-size:19px}}
-
-.searchbox{position:relative}.search-count{position:absolute;left:38px;right:10px;top:50%;transform:translateY(-50%);overflow:hidden;pointer-events:none;color:var(--muted);opacity:.55;font-size:12px}
-.searchbox #count{display:block;width:max-content;margin:0;animation:search-count-flow 16s linear infinite;white-space:nowrap}
-.searchbox #search::placeholder{color:transparent}.searchbox:focus-within #search::placeholder{color:var(--muted)}
-.searchbox:focus-within .search-count,.searchbox:has(input:not(:placeholder-shown)) .search-count{visibility:hidden}
-@keyframes search-count-flow{to{transform:translateX(-33.333333%)}}
-@media(prefers-reduced-motion:reduce){.searchbox #count{animation:none}}
-
-.sidehead{background:#082967;border-bottom:1px solid var(--line);flex-shrink:0}
-
-.flight{min-height:42px;padding-top:6px;padding-bottom:6px}@media(orientation:landscape){.flight{padding-top:4px;padding-bottom:4px}}
-
-.logo{border:0;border-radius:10px;overflow:hidden}.logo img{display:block;width:100%;height:100%;object-fit:cover}
-</style><link rel="icon" type="image/png" href="/app-icon.png?v=31"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=31"></head><body><header><div class="brand"><div class="logo" aria-hidden="true"><img src="/app-icon.png?v=31" alt=""></div><div><h1>KAL Radar<span style="font-size:11px;color:var(--muted);letter-spacing:1px;margin-left:10px">WEB</span></h1><p class="subtitle" id="subtitle"></p></div></div><div class="tools"><div class="searchbox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" aria-label="항공편 검색" placeholder="편명 검색"><span class="search-count" aria-hidden="true"><span id="count"></span></span></div><div class="mode" aria-label="데이터 모드"><button id="live" aria-pressed="true">공개 위치 조회</button><button id="demo" aria-pressed="false">가상 데모</button></div><button id="refresh" class="primary">↻ 새로고침</button><button id="schedules">스케줄</button><button id="settings" aria-label="설정과 개인정보">설정</button></div></header><main><div class="topline"><div><div class="eyebrow">KAL CALLSIGN RADAR</div><h2>하늘의 움직임, 한눈에</h2><p class="subtitle">공개 관측 자료를 바탕으로 KAL 호출부호를 표시합니다.</p></div><div class="status"><span class="pill" id="provider">공개 ADS-B · 조회 전</span><span class="pill">실행 시 자동 조회</span><span class="pill" id="freshness"></span></div></div><div id="notice" class="notice" role="status" aria-live="polite"></div><div class="workspace"><section class="mapwrap" aria-label="항공기 위치 지도"><div id="map"></div><button id="center" class="center">◎ 전체 항공기 보기</button></section><section class="side" aria-label="항공편 목록"><div class="sidehead"><h3><span>운항편</span><span id="boardScope" class="board-scope">KAL · 공개 관측</span></h3></div><div id="flights" class="flights"></div></section></div><section id="detail" class="detail" aria-label="선택 항공편 상세"></section><footer><span id="footnote"></span><span>비공식 · 항공 안전·항법용 아님 <a href="#privacy" id="privacyLink">개인정보</a> · <span id="version"></span></span></footer></main><dialog id="dialog"><div class="dialogtop"><h2>설정 · 개인정보</h2><button id="close">닫기</button></div><h3>기기 저장 항적</h3><button id="clearSaved">저장 항적 삭제</button><p>최근 성공 조회의 항적을 저장합니다. 과거 관측 정보이며 실시간 위치가 아닙니다.</p><h3>이 앱에 관하여</h3><p id="disclaimer"></p><h3>조회 범위와 한계</h3><p>OpenSky는 전 세계 수신망 관측 결과를 조회합니다. 장애나 제한 시 ADSB.lol, adsb.fi의 인천 중심 250해리로 전환합니다. 정상 빈 응답은 전환 사유가 아닙니다. 최소 조회 간격은 30초이고, 제공자의 대기 헤더를 존중합니다. 실패하면 이전 응답을 유지합니다. 페이지 실행·복귀 시 자동 조회하며 반복 네트워크 타이머·백그라운드 조회는 없습니다.</p><h3>개인정보 처리방침</h3><p>웹 버전은 광고·분석·추적 SDK를 사용하지 않고 사용자 현재 위치를 요청하지 않습니다. 페이지 실행·복귀 시 공개 위치 API를 자동 조회합니다. 항공편 선택 시 호출부호를 ADSBDB에 전송하여 편명과 등록 경로를 조회합니다. 실제 운항과 다를 수 있습니다. 검색어는 메모리에서 처리합니다. 최근 항공기 위치와 저장 시각은 이 브라우저에 보관하며 설정의 저장 항적 삭제로 제거할 수 있습니다. 지도 배경은 오프라인에서 표시되지 않을 수 있습니다. 웹 조회는 이 사이트 서버를 통해 제공자에게 전달됩니다. 서버 프로세스 메모리에 응답과 제공자 제한 상태를 일시적으로 보관하여 중복 요청을 줄입니다.</p><p>이 공개 사이트의 호스팅은 ChatGPT Sites가 제공합니다. 호스팅 서비스는 접속 IP와 요청 정보를 처리할 수 있습니다. 이 앱은 전달받은 계정 식별 정보를 저장하거나 이용하지 않습니다.</p><p>지도 타일은 OpenStreetMap에서 가져옵니다. 지도 서비스에 접속 IP와 지도 타일 요청이 전달됩니다. API 제공자는 서버 IP 및 요청 정보를 받습니다. 제공자와 호스팅 서비스의 로그 보관은 각 정책을 따릅니다. 앱 자체에는 사용자 개인정보를 저장하는 데이터베이스가 없습니다.</p><p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 출처 및 이용조건</a> · <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">지도 개인정보 정책</a> · <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener">OpenAI 개인정보 정책</a></p><h3>데이터 출처</h3><p><a href="https://www.adsbdb.com" target="_blank" rel="noopener">ADSBDB · 등록 경로</a> · 경로 조회 결과는 1시간 캐시합니다.</p><p><a href="https://openskynetwork.github.io/opensky-api/" target="_blank" rel="noopener">OpenSky · 비상업 목적</a><br><a href="https://www.adsb.lol/docs/open-data/api/" target="_blank" rel="noopener">ADSB.lol · ODbL 1.0</a><br><a href="https://github.com/adsbfi/opendata" target="_blank" rel="noopener">adsb.fi · 개인 비상업용</a></p><p>개인용 비공개 버전입니다. 공개·상업 배포는 제공자 이용허가를 별도로 확인해야 합니다. 데모의 위치·편명·등록번호는 모두 가상입니다.</p></dialog><dialog id="scheduleDialog"><div class="dialogtop"><h2>오프라인 하계·동계 스케줄</h2><button id="scheduleClose">닫기</button></div><p id="scheduleStatus" role="status"></p><button id="scheduleRefresh">최신 자료 확인</button><label style="display:block;margin:16px 0">공식 스케줄 JSON 가져오기<input id="scheduleImport" type="file" accept=".json,application/json"></label><input id="scheduleSearch" placeholder="편명 · 출발 · 도착" aria-label="오프라인 스케줄 검색"><div id="scheduleList"></div></dialog><script>/*LEAFLET_JS*/</script><script>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#182B52">
+<title>Korean Flight Board</title>
+<link rel="icon" type="image/png" href="/app-icon.png?v=41">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=41">
+<style>
+:root{--bg:#182B52;--tile:#294676;--panel:#3158B8;--line:#5476C4;--mint:#91D9E8;--mint-soft:#416BC4;--text:#F4F7FF;--muted:#C1D1F2;--orange:#FFD49A;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}button:disabled{opacity:.35;cursor:default}
+main{max-width:720px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;gap:10px;padding:10px 10px 0}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--mint)}
+header{display:flex;align-items:center;justify-content:space-between}
+.airport{display:flex;align-items:center;gap:8px}.airport select{appearance:none;background:none;border:0;font:700 24px ui-monospace,SFMono-Regular,Menlo,monospace;padding:0 22px 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2391D9E8' stroke-width='2' fill='none'/%3E%3C/svg%3E") right center no-repeat;cursor:pointer}
+.airport select option{background:var(--bg);font:15px sans-serif}
+.icon{width:44px;height:44px;font-size:20px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--tile);border-radius:9px;padding:2px}.seg button{padding:6px;border-radius:7px;font-size:13px;font-weight:600}.seg button[aria-pressed=true]{background:var(--panel)}
+.datebar{display:flex;align-items:center;justify-content:space-between;text-align:center}.datebar button{width:40px;height:34px;font-size:18px}.datebar b{display:block;font-size:14px}.datebar small{font-size:10px;color:var(--muted)}
+.search{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:36px}.search input{flex:1;background:none;border:0;outline:0;text-transform:uppercase}.search input::placeholder{text-transform:none;color:var(--muted);opacity:.7}
+.board{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 0 0;overflow:hidden}
+.cols,.row .top{display:grid;grid-template-columns:72px 80px 1fr;gap:8px;align-items:center}.cols{padding:8px 10px;background:var(--tile);border-bottom:1px solid var(--line)}
+.rows{flex:1;overflow-y:auto}.row{padding:7px 10px;border-bottom:.5px solid rgba(84,118,196,.5)}.row.passed{opacity:.5}.row.next{background:rgba(65,107,196,.55)}
+.row .sub{display:flex;gap:6px;margin:4px 0 0 80px;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden}.row .sub .code{font-family:ui-monospace,Menlo,monospace}.row .sub .airline{color:var(--text);opacity:.85}.row .sub .shift{color:var(--orange)}.row .sub .remark{margin-left:auto}.row.next .remark{color:var(--orange)}
+.flap{display:inline-flex;gap:2px}.ch{position:relative;display:inline-block;width:.8em;height:1.3em;line-height:1.3em;text-align:center;background:var(--tile);border-radius:3px;color:#fff;font:700 1em ui-monospace,SFMono-Regular,Menlo,monospace;perspective:40px}
+.ch::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.35)}.ch.flip{animation:flip .56s ease-in-out}
+@keyframes flip{0%{transform:rotateX(0)}45%{transform:rotateX(-90deg)}55%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@media (prefers-reduced-motion:reduce){.ch.flip{animation:none}}
+.t{font-size:14px}.f{font-size:12px}.d{font-size:12px}
+.foot{font-size:10px;color:var(--muted);text-align:center;padding:5px;border-top:1px solid var(--line)}
+.empty{padding:24px;text-align:center}.empty small{display:block;color:var(--muted);margin-top:6px}
+dialog{max-width:520px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:16px;font-size:13px;line-height:1.6}dialog::backdrop{background:rgba(0,0,0,.5)}dialog a{color:var(--mint)}dialog h2{font-size:17px;margin:0 0 8px}dialog p{margin:0 0 10px}dialog .muted{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div><div class="eyebrow">FLIGHT BOARD</div>
+   <div class="airport"><label class="sr" for="airport">공항</label><select id="airport"></select></div></div>
+  <button class="icon" id="infoBtn" aria-label="자료 출처와 안내">ⓘ</button>
+ </header>
+ <div class="seg" role="group" aria-label="방향"><button id="dep" aria-pressed="true">출발 · DEPARTURES</button><button id="arr" aria-pressed="false">도착 · ARRIVALS</button></div>
+ <div class="datebar"><button id="prev" aria-label="이전 날짜">‹</button><div><b id="date"></b><small>오프라인 시간표 · 실시간 아님 · 현지 시각</small></div><button id="next" aria-label="다음 날짜">›</button></div>
+ <div class="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="편명·도시·항공사 검색" aria-label="편명, 도시 또는 항공사 검색" autocomplete="off"></div>
+ <section class="board" aria-label="운항 보드">
+  <div class="cols eyebrow"><span>TIME</span><span>FLIGHT</span><span id="otherCol">DESTINATION</span></div>
+  <div class="rows" id="rows"></div>
+  <div class="foot" id="foot"></div>
+ </section>
+</main>
+<dialog id="info">
+ <h2>안내</h2><p id="disclaimer"></p><div id="sources"></div>
+ <p class="muted">시각은 모두 해당 공항의 현지 시각입니다. 직항·자사 운항편만 포함하며 공동운항(코드셰어) 편명은 빠져 있습니다. 게이트·지연·결항 정보는 없습니다.</p>
+ <p><b>개인정보</b><br>이 페이지는 시간표를 내장하고 있어 조회를 위한 서버 요청을 하지 않으며, 위치·검색어·사용 기록을 수집하거나 전송하지 않습니다. 선택한 공항만 브라우저에 저장합니다. <a href="https://outinletter.github.io/privacy-policy/kalradar.html">개인정보 처리방침</a></p>
+ <p class="muted" id="version"></p>
+ <form method="dialog"><button style="color:var(--mint);font-weight:600">완료</button></form>
+</dialog>
+<script>
 const CONFIG=/*SHARED_CONFIG*/;
-const API_BASE='';
-const $=id=>document.getElementById(id), fmt=v=>Number.isFinite(v)?Math.round(v).toLocaleString('ko-KR'):'—';
-let mode='live',flights=(()=>{try{return JSON.parse(localStorage.getItem('kalradar.lastFlights')||'[]')}catch{return []}})(),selected=null,provider=flights.length?'저장 항적 · 실시간 아님':'공개 ADS-B',scope=flights.length?'오프라인 저장본':'아직 조회 전',updated=(()=>{try{const d=localStorage.getItem('kalradar.savedAt');return d?new Date(d):null}catch{return null}})(),busy=false,nextRefresh=0,requestController=null,generation=0;
-const map=L.map('map',{zoomControl:false}).setView([35.8,129.5],4);L.control.zoom({position:'bottomleft'}).addTo(map);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);let markers=L.layerGroup().addTo(map),trailLayer=L.layerGroup().addTo(map);
-$('subtitle').textContent=CONFIG.subtitle;$('disclaimer').textContent=CONFIG.disclaimer;$('version').textContent='v'+CONFIG.version;
-function notice(text){$('notice').textContent=text;$('notice').classList.toggle('visible',!!text)}
-function label(f){let raw=(f.number||f.callsign||f.id||'').trim().toUpperCase();if(f.number&&/^\d+[A-Z]?$/.test(raw))raw='KE'+raw;const m=raw.match(/^(KAL|KE)(\d+)([A-Z]?)$/);return m?m[1]+m[2].padStart(3,'0')+m[3]:raw}function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
-
-const flipDisplays=new Map();let flipCycle=0;
-function flipDisplay(key,text,size,cycle=0){
- text=String(text);let display=flipDisplays.get(key);
- if(!display){display=node('span',undefined,'flip-display');display.dataset.key=key;flipDisplays.set(key,display)}
- if(size)display.style.fontSize=size+'px';display.setAttribute('role','img');display.setAttribute('aria-label',text);
- if(display.dataset.value===text&&Number(display.dataset.cycle||0)===cycle)return display;
- const previous=display.dataset.value,repeat=previous!==undefined&&Number(display.dataset.cycle||0)!==cycle;display.dataset.value=text;display.dataset.cycle=String(cycle);
- for(const tile of display.children)for(const half of tile.children)for(const animation of half.getAnimations())animation.cancel();
- display.replaceChildren();
- [...text].forEach((character,index)=>{
-  const tile=node('span',undefined,'flip-tile');tile.setAttribute('aria-hidden','true');
-  const old=previous?.[index]??character;
-  const half=(value,position)=>{const h=node('span',undefined,'flip-half '+position);h.append(node('i',value));tile.append(h);return h};
-  half(character,'top');half(old,'bottom');const top=half(old,'top'),bottom=half(character,'bottom');
-  display.append(tile);
-  if((old!==character||(repeat&&/^[0-9]$/.test(character)))&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   const topAnimation=top.animate([{transform:'rotateX(0deg)'},{transform:'rotateX(-90deg)'}],{duration:450,delay:index*120,easing:'ease-in',fill:'both'});topAnimation.startTime=document.timeline.currentTime;
-   const bottomAnimation=bottom.animate([{transform:'rotateX(90deg)'},{transform:'rotateX(0deg)'}],{duration:450,delay:index*120+450,easing:'ease-out',fill:'both'});bottomAnimation.startTime=document.timeline.currentTime;
-  }else{top.style.transform='rotateX(-90deg)';bottom.style.transform='rotateX(0deg)'}
- });return display;
-}
-
-let sequenceIndex=0,sequenceSignature='';
-function advanceFlightFlipSequence(){
- if(document.visibilityState!=='visible'||matchMedia('(prefers-reduced-motion: reduce)').matches||$('dialog').open||$('scheduleDialog').open){sequenceIndex=0;setTimeout(advanceFlightFlipSequence,1000);return}
- const list=$('flights').getBoundingClientRect(),visible=[...$('flights').querySelectorAll('.flip-display')].filter(display=>{const rect=display.getBoundingClientRect();return rect.bottom>Math.max(0,list.top)&&rect.top<Math.min(innerHeight,list.bottom)});
- const signature=visible.map(display=>display.dataset.key).join('|');if(signature!==sequenceSignature){sequenceSignature=signature;sequenceIndex=0}
- if(!visible.length){setTimeout(advanceFlightFlipSequence,1000);return}
- const display=visible[sequenceIndex];flipCycle++;flipDisplay(display.dataset.key,display.dataset.value,Number.parseFloat(display.style.fontSize)||undefined,flipCycle);
- sequenceIndex++;const duration=900+Math.max(0,display.dataset.value.length-1)*120+100;
- if(sequenceIndex>=visible.length){sequenceIndex=0;setTimeout(advanceFlightFlipSequence,duration+5000)}else setTimeout(advanceFlightFlipSequence,duration);
-}
-setTimeout(advanceFlightFlipSequence,5000);
-
-async function select(id,pan=true){selected=id;if(pan){const f=flights.find(f=>f.id===id);if(f)map.setView([f.latitude,f.longitude],6)}render();await loadRoute(id)}
-async function apiJSON(response){
- const type=response.headers.get('content-type')||'';
- if(!type.toLowerCase().includes('application/json'))throw Error('조회 서버가 정상 응답을 반환하지 않았습니다. 잠시 후 새로고침해 주세요.');
- try{return await response.json()}catch{throw Error('조회 데이터를 읽지 못했습니다. 잠시 후 다시 시도해 주세요.')}
-}
-
-function timeLabels(f){
- const parse=raw=>typeof raw==='string'&&/(Z|[+-]\d{2}:\d{2})$/.test(raw)&&Number.isFinite(Date.parse(raw))?new Date(raw):null;
- const start=parse(f.departureTime),end=parse(f.estimatedArrivalTime);
- function zone(id,raw){if(id){try{new Intl.DateTimeFormat('en',{timeZone:id});return{id,offset:null}}catch{}}const match=raw?.match(/([+-])(\d{2}):(\d{2})$/);return match?{id:null,offset:(match[1]==='-'?-1:1)*(Number(match[2])*60+Number(match[3]))}:{id:'UTC',offset:null}}
- const a=zone(f.departureTimeZone,f.departureTime),b=zone(f.arrivalTimeZone,f.estimatedArrivalTime);
- function parts(date,zone){if(!date)return null;const shifted=zone.id?date:new Date(date.getTime()+zone.offset*60000),values=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:zone.id||'UTC',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'short'}).formatToParts(shifted).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));const offset=zone.offset;return{day:values.year+'-'+values.month+'-'+values.day,time:values.hour+':'+values.minute,zone:zone.id?values.timeZoneName:'UTC'+(offset<0?'-':'+')+String(Math.floor(Math.abs(offset)/60)).padStart(2,'0')+':'+String(Math.abs(offset)%60).padStart(2,'0')}}
- const departure=parts(start,a),arrival=parts(end,b),date=!departure||!arrival||JSON.stringify(a)!==JSON.stringify(b)||departure.day!==arrival.day;
- const label=p=>p?(date?p.day+' ':'')+p.time+' '+p.zone:'미상';return{departure:label(departure),arrival:label(arrival)};
-}
-
-function timeCell(title,value,cls){const cell=node('span',undefined,'flight-time '+cls);const wrapped=/^\d{4}-\d{2}-\d{2} /.test(value)?value.slice(0,10)+'\n'+value.slice(11):value;cell.append(node('span',title,'time-caption'),node('span',wrapped,'time-value'));return cell}
-function routeLabel(f){return (f.origin||'출발 미상')+' → '+(f.destination||'도착 미상')}
-const canonicalCallsign=raw=>{const m=(raw||'').trim().toUpperCase().match(/^KAL([0-9]+)([A-Z]?)$/);return m?'KAL'+(m[1].replace(/^0+/,'')||'0')+m[2]:null};
-function retainRoutes(incoming,previous){const saved=new Map(previous.map(f=>[f.id.toLowerCase(),f]));return incoming.map(f=>{const old=saved.get(f.id.toLowerCase());if(!old||!canonicalCallsign(f.callsign)||canonicalCallsign(f.callsign)!==canonicalCallsign(old.callsign))return f;const result={...f};for(const field of ['origin','destination','number'])if(!result[field]&&old[field])result[field]=old[field];return result})}
-const routeCache=(()=>{try{return new Map(Object.entries(JSON.parse(localStorage.getItem('kalradar.registeredRoutes.v1')||'{}')).filter(([,entry])=>Date.now()-entry.time<3600000&&entry.value?.origin&&entry.value?.destination))}catch{return new Map()}})(),routeRequests=new Map();
-let routePreloadGeneration=null;
-function persistConfirmedRoutes(){try{localStorage.setItem('kalradar.lastFlights',JSON.stringify(flights));const fresh=[...routeCache].filter(([,entry])=>Date.now()-entry.time<3600000);localStorage.setItem('kalradar.registeredRoutes.v1',JSON.stringify(Object.fromEntries(fresh)))}catch{}}
-async function loadRoute(id){
- if(mode!=='live')return;const f=flights.find(f=>f.id===id);if(!f||(f.origin&&f.destination)||!f.callsign)return;
- const saved=scheduleRoute(f);if(saved){f.origin=f.origin||saved.origin;f.destination=f.destination||saved.destination;f.number=f.number||saved.number;for(const key of ['departureTime','estimatedArrivalTime','departureTimeZone','arrivalTimeZone'])if(saved[key])f[key]=saved[key];f.routeStatus='기기 저장 시즌 스케줄 · 실제 운항과 다를 수 있음';persistConfirmedRoutes();render();return}
- const current=generation,key=canonicalCallsign(f.callsign);if(!key)return;f.routeStatus='출도착 조회 중…';render();
- try{let found=routeCache.get(key),route=found&&Date.now()-found.time<3600000?found.value:null;
-  if(!route){let pending=routeRequests.get(key);if(!pending){pending=(async()=>{const response=await fetch(API_BASE+'/api/route?callsign='+encodeURIComponent(f.callsign.trim().toUpperCase()));const result=await apiJSON(response);if(!response.ok)throw Error(result.error||'경로 조회 실패');return result})();routeRequests.set(key,pending)}try{route=await pending}finally{if(routeRequests.get(key)===pending)routeRequests.delete(key)}if(route.origin&&route.destination)routeCache.set(key,{time:Date.now(),value:route})}
-  if(current!==generation||mode!=='live')return;const target=flights.find(f=>f.id===id&&canonicalCallsign(f.callsign)===key);if(!target)return;
-  for(const field of ['origin','destination','number'])if(route[field])target[field]=route[field];target.routeStatus=target.origin&&target.destination?'ADSBDB 등록 경로 · 실제 운항과 다를 수 있음':'경로 일부 또는 미등록 · 다음 조회에서 재확인';persistConfirmedRoutes();render();
- }catch{if(current===generation){f.routeStatus='경로 조회 불가 · 확인된 정보 유지';render()}}
-}
-async function preloadRoutes(){
- const current=generation;if(mode!=='live'||routePreloadGeneration===current)return;routePreloadGeneration=current;const attempted=new Set();
- try{while(mode==='live'&&generation===current){const f=flights.find(f=>(!f.origin||!f.destination)&&f.callsign&&!attempted.has(f.id+'|'+canonicalCallsign(f.callsign)));if(!f)break;attempted.add(f.id+'|'+canonicalCallsign(f.callsign));await loadRoute(f.id);await new Promise(resolve=>setTimeout(resolve,250))}}finally{if(routePreloadGeneration===current)routePreloadGeneration=null}
-}
-let observedTracks=(()=>{try{return JSON.parse(localStorage.getItem('kalradar.observedTracks.v1')||'{}')}catch{return {}}})();
-function trackKey(f){return f.id.toLowerCase()+'|'+label({callsign:f.callsign||f.number||f.id})}
-function trackSegments(points){const segments=[];let current=[],previous=null;for(const point of points){if(previous&&(point.time-previous.time>1800000||Math.abs(point.longitude-previous.longitude)>180)){if(current.length>1)segments.push(current);current=[]}current.push([point.latitude,point.longitude]);previous=point}if(current.length>1)segments.push(current);return segments}
-function recordTracks(values,now=Date.now()){
- const oldest=now-72*3600000;for(const [key,points]of Object.entries(observedTracks)){observedTracks[key]=points.filter(p=>p.time>=oldest);if(!observedTracks[key].length)delete observedTracks[key]}
- for(const f of values){const time=Date.parse(f.timestamp);if(!Number.isFinite(time)||time<oldest||time>now+300000||!Number.isFinite(f.latitude)||!Number.isFinite(f.longitude)||Math.abs(f.latitude)>90||Math.abs(f.longitude)>180)continue;const key=trackKey(f),points=observedTracks[key]||[];if(points.some(p=>p.time===time))continue;const last=points.at(-1);if(last&&last.latitude===f.latitude&&last.longitude===f.longitude&&last.time<=time)continue;points.push({latitude:f.latitude,longitude:f.longitude,time});points.sort((a,b)=>a.time-b.time);observedTracks[key]=points.slice(-500)}
- try{localStorage.setItem('kalradar.observedTracks.v1',JSON.stringify(observedTracks))}catch{}
-}
-function renderTrail(){trailLayer.clearLayers();if(mode!=='live')return;const f=flights.find(f=>f.id===selected);if(!f)return;for(const segment of trackSegments(observedTracks[trackKey(f)]||[]))L.polyline(segment,{color:'#ffd080',weight:3,opacity:.95}).addTo(trailLayer)}
-
-function listedFlights(observed,seasons,today){
- const rows=[...observed],identity=f=>label({number:f.number})+'|'+(f.origin||'')+'|'+(f.destination||''),seen=new Set(observed.filter(f=>f.number).map(identity)),callsigns=new Set(observed.map(f=>canonicalCallsign(f.callsign)).filter(Boolean));
- for(const season of [...seasons].sort((a,b)=>b.validFrom.localeCompare(a.validFrom)))if(season.validThrough>=today)for(const entry of season.flights){const key=identity(entry);if((entry.callsign&&callsigns.has(canonicalCallsign(entry.callsign)))||seen.has(key))continue;seen.add(key);rows.push({...entry,id:'schedule:'+season.id+'|'+key,scheduled:true,aircraft:'스케줄',source:season.title+' · '+season.validFrom+' ~ '+season.validThrough})}return rows;
-}
-let searchMapSignature='';
-function focusSearchMap(values){const positioned=values.filter(f=>Number.isFinite(f.latitude)&&Number.isFinite(f.longitude));if(positioned.length===1)map.setView([positioned[0].latitude,positioned[0].longitude],7);else if(positioned.length>1)map.fitBounds(positioned.map(f=>[f.latitude,f.longitude]),{padding:[45,45],maxZoom:7})}
+const T=CONFIG.timetable,AIRPORTS=CONFIG.airports,$=id=>document.getElementById(id);
+const DEST_WIDTH=14,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ---- timetable logic (mirrors KALRadar/Flight.swift) ----
+const midnight=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));
+const dateStr=ms=>new Date(ms).toISOString().slice(0,10);
+const shift=(d,n)=>dateStr(midnight(d)+n*86400000);
+const isoWeekday=d=>(new Date(midnight(d)).getUTCDay()+6)%7+1;
+const city=c=>(AIRPORTS[c]||[c])[0],koCity=c=>(AIRPORTS[c]||[c,c])[1],airlineName=a=>((CONFIG.airlines||{})[a]||[a,a])[1],airlineEn=a=>((CONFIG.airlines||{})[a]||[a])[0];
+const KOREAN_AIRPORTS=new Set(['ICN','GMP','PUS','CJU','TAE','CJJ','MWX','KWJ','YNY','RSU','USN','KPO','WJU','HIN','KUV']);
+const counts={};for(const f of T.flights){counts[f.o]=(counts[f.o]||0)+1;counts[f.d]=(counts[f.d]||0)+1}
+const airportCodes=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b));
+function utcOffset(code,date){const cov=T.flights.filter(f=>f.from<=date&&date<=f.to);let f=cov.find(f=>f.o===code);if(f)return f.depOff;f=cov.find(f=>f.d===code);if(f)return f.arrOff;f=T.flights.find(f=>f.o===code);if(f)return f.depOff;f=T.flights.find(f=>f.d===code);return f?f.arrOff:-new Date().getTimezoneOffset()}
+function localDate(code,now){const guess=dateStr(now-new Date().getTimezoneOffset()*60000);return dateStr(now+utcOffset(code,guess)*60000)}
+const operates=(f,d)=>f.from<=d&&d<=f.to&&f.days.includes(String(isoWeekday(d)));
+function board(code,dir,date){const seen=new Set(),rows=[];for(const f of T.flights){let time,off,other,sh=0;
+ if(dir==='dep'){if(f.o!==code||!operates(f,date))continue;time=f.dep;off=f.depOff;other=f.d}
+ else{if(f.d!==code||!operates(f,shift(date,-f.arrDay)))continue;time=f.arr;off=f.arrOff;other=f.o;sh=f.arrDay}
+ const id=f.a+f.n+'|'+f.o+'|'+f.d+'|'+time;if(seen.has(id))continue;seen.add(id);
+ rows.push({time,flight:f.a+f.n,airline:f.a,other,eq:f.eq,shift:sh,at:midnight(date)+((+time.slice(0,2))*60+(+time.slice(3))-off)*60000})}
+ return rows.sort((a,b)=>a.time.localeCompare(b.time)||a.flight.localeCompare(b.flight))}
+function coverageEnd(code){let m='';for(const f of T.flights)if((f.o===code||f.d===code)&&f.to>m)m=f.to;return m}
+// ---- state ----
+let airport=localStorage.getItem('board.airport');if(!airportCodes.includes(airport))airport=airportCodes.includes('ICN')?'ICN':airportCodes[0];
+let dir='dep',dayOffset=0,query='',now=Date.now(),slots=[];
+const today=()=>localDate(airport,now),current=()=>shift(today(),dayOffset);
+// ---- split-flap rendering: rows are fixed slots, so changed characters flip in place ----
+const pad=(s,w)=>{s=s.toUpperCase();return s.length>=w?s.slice(0,w):s+' '.repeat(w-s.length)};
+function flap(cls){const el=document.createElement('span');el.className='flap '+cls;el.setAttribute('aria-hidden','true');return el}
+function setFlap(el,text,force){const chars=[...text];while(el.children.length<chars.length){const c=document.createElement('span');c.className='ch';el.append(c)}
+ while(el.children.length>chars.length)el.lastChild.remove();
+ chars.forEach((ch,i)=>{const c=el.children[i];if(c.textContent===ch&&!force)return;const apply=()=>{c.textContent=ch===' '?' ':ch;if(!reduce){c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip')}};
+  if(reduce||!c.textContent)apply();else setTimeout(apply,i*70)})}
+function slot(i){if(slots[i])return slots[i];const row=document.createElement('div');row.className='row';const top=document.createElement('div');top.className='top';
+ const t=flap('t'),f=flap('f'),d=flap('d'),sub=document.createElement('div');sub.className='sub';top.append(t,f,d);row.append(top,sub);$('rows').append(row);return slots[i]={row,t,f,d,sub}}
 function render(){
- $('boardScope').textContent=mode==='demo'?'가상 데모':'KAL · 공개 관측';
- for(const f of flights){const saved=scheduleRoute(f);if(saved){for(const key of ['departureTime','estimatedArrivalTime','departureTimeZone','arrivalTimeZone'])if(saved[key])f[key]=saved[key]}}
- const query=$('search').value.trim().toLowerCase(), allRows=mode==='demo'?flights:listedFlights(flights,scheduleCatalog.seasons,new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date())),matches=f=>[label(f),f.number,f.callsign,f.aircraft,f.registration,f.origin,f.destination].join(' ').toLowerCase().includes(query),listRows=allRows.filter(matches), filtered=flights.filter(f=>[label(f),f.number,f.callsign,f.aircraft,f.registration,f.origin,f.destination].join(' ').toLowerCase().includes(query)); if(!filtered.some(f=>f.id===selected))selected=filtered[0]?.id??null;
- $('provider').textContent=mode==='demo'?'가상 데모 · 실제 운항 아님':provider;$('count').textContent=('현재 파악된 편명 '+allRows.length+'편　 ·　 ').repeat(3);$('search').setAttribute('aria-description','현재 파악된 편명 '+allRows.length+'편');$('freshness').textContent=mode==='demo'?'위치·편명·등록번호는 모두 가상입니다':updated?'최근 조회 '+updated.toLocaleTimeString('ko-KR')+'':'조회 중';$('footnote').textContent=mode==='demo'?'DEMO DATA · 실제 운항 상태가 아닙니다':'출처: '+provider+' · '+scope;
- renderTrail();markers.clearLayers();for(const f of filtered){const m=L.marker([f.latitude,f.longitude],{icon:L.divIcon({className:'airmarker'+(f.id===selected?' selected':''),html:'<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate('+ (Number.isFinite(f.heading)?f.heading:0)+'deg)"><path d="M12 1c-.7 0-1.2.9-1.2 2v5L2 14v2l8.8-3v6L8 21v1l4-1 4 1v-1l-2.8-2v-6l8.8 3v-2l-8.8-6V3c0-1.1-.5-2-1.2-2z"/></svg>',iconSize:[44,44],iconAnchor:[22,22]}),title:label(f)}).addTo(markers);m.bindTooltip(node('span',label(f)+' · '+routeLabel(f)),{permanent:true,direction:'bottom',offset:[0,12]});m.on('click',()=>select(f.id,false))}
- $('count').title='실제 위치 '+flights.length+'대 · 스케줄 '+(allRows.length-flights.length)+'편';$('flights').replaceChildren();for(const key of flipDisplays.keys())if(key.startsWith('flight:')&&!allRows.some(f=>'flight:'+f.id===key))flipDisplays.delete(key);let scheduleHeading=false;for(const f of listRows){if(f.scheduled&&!scheduleHeading){$('flights').append(node('div','저장 스케줄 · 위치 미수신','schedule-divider'));scheduleHeading=true}const b=node(f.scheduled?'div':'button',undefined,'flight'+(f.id===selected?' active':'')+(f.scheduled?' scheduled':''));b.append(node('span','✈','plane'));const info=node('div');const title=node('strong');title.append(flipDisplay('flight:'+f.id,label(f),Math.min(18,(110-(label(f).length-1)*2)/(label(f).length*.8))-1,Number(flipDisplays.get('flight:'+f.id)?.dataset.cycle||0)));info.append(title,node('small',routeLabel(f)));b.append(info,node('span',f.aircraft||'기종 미상','right'));b.setAttribute('aria-label',label(f)+' 선택');if(!f.scheduled){b.setAttribute('aria-pressed',String(f.id===selected));b.onclick=()=>select(f.id)}else{b.title=f.source;b.setAttribute('aria-label',label(f)+' '+routeLabel(f)+' · 스케줄, 위치 미수신')}$('flights').append(b)}if(!listRows.length){const e=node('div',undefined,'empty');e.append(node('b',query?'검색 결과가 없습니다':busy?'운항 정보를 불러오는 중입니다':updated?'관측된 항공편이 없습니다':'운항 정보를 불러오지 못했습니다'),node('span',query?'다른 호출부호나 기종을 검색해 보세요.':busy?'잠시만 기다려 주세요.':'연결 상태를 확인하거나 새로고침으로 다시 조회해 주세요.'));$('flights').append(e)}
- const signature=query+'|'+filtered.map(f=>f.id).join(',');if(query&&signature!==searchMapSignature){searchMapSignature=signature;focusSearchMap(filtered)}else if(!query)searchMapSignature='';
- const d=$('detail');d.replaceChildren();const f=flights.find(f=>f.id===selected);if(!f){d.append(node('div','지도나 목록에서 항공편을 선택하면 상세 정보가 표시됩니다.'));return}const info=node('div');const title=node('h3');title.append(flipDisplay('detail',label(f),25));info.append(title,node('p',routeLabel(f)),node('p','항적 · 최근 72시간 실제 관측 · 위치 2개부터 표시'),node('p',(f.registration||'등록번호 미상')+' · KAL 호출부호 추정'),node('p',mode==='demo'?'모든 정보는 가상입니다':f.timestamp?'위치 관측 '+new Date(f.timestamp).toLocaleString('ko-KR')+' · '+f.source:'관측 시각 미상 · 최신성 보장 안 됨'));if(mode==='live')info.append(node('p',f.routeStatus||'항공편 선택 시 출도착 경로를 조회합니다.'));if(mode==='live'){const t=f.timestamp?new Date(f.timestamp):null;const age=t?Math.max(0,(Date.now()-t.getTime())/1000):null;info.append(node('p',t?t.toISOString().slice(11,19)+' UTC · '+(age>CONFIG.staleAfterSeconds?'오래된 위치 · '+Math.floor(age/60)+'분 전':'최근 관측 · '+Math.floor(age)+'초 전'):'관측 시각 미상'))}const copy=node('button','항공편 요약 복사');copy.onclick=async()=>{try{await navigator.clipboard.writeText(label(f)+' · '+routeLabel(f)+'\n고도 '+fmt(f.altitude)+' ft · 속도 '+fmt(f.speed)+' kt\n관측 '+(f.timestamp||'미상')+' · '+(f.source||'출처 미상')+'\n등록 경로 · 참고용');copy.textContent='복사 완료'}catch{copy.textContent='복사할 수 없습니다'}};info.append(copy);d.append(info);const metrics=node('div',undefined,'metrics');for(const [name,val,unit]of[['고도',f.altitude,'ft'],['지상 속도',f.speed,'kt'],['방향',f.heading,'°']]){const m=node('div');const metric=node('strong');metric.append(flipDisplay('metric:'+name,Number.isFinite(val)?String(Math.round(Math.max(0,val))).padStart(name==='고도'?5:3,'0'):'—'));m.append(node('span',name),metric,node('small',unit));metrics.append(m)}d.append(metrics)
-}
-
-function validSchedules(catalog){
- if(catalog?.schemaVersion!==1||!Array.isArray(catalog.seasons)||new Set(catalog.seasons.map(s=>s.id)).size!==catalog.seasons.length)throw Error('스케줄 형식 오류');
- const day=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
- for(const season of catalog.seasons){if(!season.id||!season.title||!day(season.validFrom)||!day(season.validThrough)||!day(season.updatedAt)||season.validFrom>season.validThrough||!/^https:\/\//.test(season.sourceURL)||!Array.isArray(season.flights)||!season.flights.length)throw Error('시즌·기간·출처를 확인하세요.');for(const f of season.flights){for(const key of ['departureTime','estimatedArrivalTime'])if(f[key]&&(!/(Z|[+-]\d{2}:\d{2})$/.test(f[key])||!Number.isFinite(Date.parse(f[key]))))throw Error('시각은 시간대가 포함된 ISO 8601 형식이어야 합니다.');for(const key of ['departureTimeZone','arrivalTimeZone'])if(f[key])new Intl.DateTimeFormat('en',{timeZone:f[key]});if(!/^KE[0-9]+[A-Z]?$/.test(f.number)||!/^[A-Z]{3}$/.test(f.origin)||!/^[A-Z]{3}$/.test(f.destination)||(f.callsign&&!new RegExp(CONFIG.filterPattern).test(f.callsign)))throw Error('편명·출도착 형식 오류')}}
- return catalog;
-}
-let scheduleCatalog=(()=>{const seasons=new Map(CONFIG.scheduleCatalog.seasons.map(s=>[s.id,s]));try{for(const s of validSchedules(JSON.parse(localStorage.getItem('kalradar.seasonSchedules.v1'))).seasons)if(!seasons.has(s.id)||seasons.get(s.id).updatedAt<s.updatedAt)seasons.set(s.id,s)}catch{}return{schemaVersion:1,seasons:[...seasons.values()]}})();
-let scheduleMessage=scheduleCatalog.seasons.length?'기기 저장 스케줄 · 네트워크 없이 조회 가능':'공식 시즌 스케줄 미등록 · 원본 자료 필요',scheduleBusy=false;
-function saveSchedules(catalog){validSchedules(catalog);const seasons=new Map(scheduleCatalog.seasons.map(s=>[s.id,s]));for(const season of catalog.seasons)if(!seasons.has(season.id)||seasons.get(season.id).updatedAt<=season.updatedAt)seasons.set(season.id,season);const next={schemaVersion:1,seasons:[...seasons.values()].sort((a,b)=>b.validFrom.localeCompare(a.validFrom))};localStorage.setItem('kalradar.seasonSchedules.v1',JSON.stringify(next));scheduleCatalog=next}
-function showSchedules(){
- $('scheduleStatus').textContent=scheduleMessage;const list=$('scheduleList');list.replaceChildren();const query=$('scheduleSearch').value.trim().toUpperCase();
- if(!scheduleCatalog.seasons.length){list.append(node('p','공식 하계·동계 스케줄 원본이 아직 등록되지 않았습니다. 관측 항적은 시즌 스케줄로 간주하지 않습니다.'));return}
- for(const season of scheduleCatalog.seasons){const matches=season.flights.filter(f=>[label(f),f.number,f.origin,f.destination].join(' ').toUpperCase().includes(query));if(!matches.length)continue;const section=node('section');section.append(node('h3',season.title),node('p',season.validFrom+' ~ '+season.validThrough+' · 갱신 '+season.updatedAt));const source=node('a','자료 출처');source.href=season.sourceURL;source.target='_blank';source.rel='noopener';section.append(source);for(const f of matches){const row=node('p',label(f)+' · '+f.origin+' → '+f.destination);row.style.fontFamily='ui-monospace,monospace';section.append(row)}list.append(section)}
-}
-async function updateSchedules(force=false){
- let checked=0;try{checked=Number(localStorage.getItem('kalradar.scheduleCheckedAt'))||0}catch{}
- if(scheduleBusy||(!force&&Date.now()-checked<86400000))return;scheduleBusy=true;$('scheduleRefresh').disabled=true;
- try{const r=await fetch(API_BASE+'/api/schedules',{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('스케줄 서버 연결 불가');saveSchedules(await r.json());localStorage.setItem('kalradar.scheduleCheckedAt',String(Date.now()));scheduleMessage=scheduleCatalog.seasons.length?'시즌 갱신 확인 완료 · 기기 저장 유지':'공식 시즌 스케줄 미등록 · 원본 자료 필요'}catch{scheduleMessage=scheduleCatalog.seasons.length?'갱신 실패 · 기존 기기 저장 자료 유지':'스케줄 서버 연결 불가 · 저장 자료 없음'}finally{scheduleBusy=false;$('scheduleRefresh').disabled=false;showSchedules();render()}
-}
-function scheduleRoute(f){const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());const matches=scheduleCatalog.seasons.filter(s=>s.validFrom<=day&&day<=s.validThrough).flatMap(s=>s.flights).filter(entry=>!entry.departureTime||new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date(entry.departureTime))===day).filter(entry=>f.number?label(entry)===label(f):entry.callsign&&label({callsign:entry.callsign})===label({callsign:f.callsign}));return matches.length&&matches.every(e=>e.origin===matches[0].origin&&e.destination===matches[0].destination)?matches[0]:null}
-$('schedules').onclick=()=>{showSchedules();$('scheduleDialog').showModal()};$('scheduleClose').onclick=()=>$('scheduleDialog').close();$('scheduleSearch').oninput=showSchedules;$('scheduleRefresh').onclick=()=>updateSchedules(true);
-$('scheduleImport').onchange=async event=>{try{const file=event.target.files[0];if(!file)return;const catalog=validSchedules(JSON.parse(await file.text()));if(!catalog.seasons.length)throw Error('빈 스케줄입니다.');saveSchedules(catalog);scheduleMessage='시즌 스케줄 기기 저장 완료';render()}catch(e){scheduleMessage='가져오기 실패 · '+e.message}showSchedules();event.target.value=''};
-
-function setMode(value){if(mode===value)return;generation++;requestController?.abort();busy=false;$('refresh').disabled=false;$('refresh').textContent='↻ 새로고침';mode=value;flights=value==='demo'?CONFIG.demoFlights:[];selected=flights[0]?.id??null;provider='공개 ADS-B';scope='아직 조회 전';updated=null;$('search').value='';notice('');$('live').setAttribute('aria-pressed',String(value==='live'));$('demo').setAttribute('aria-pressed',String(value==='demo'));render();if(value==='live')refresh()}
-async function refresh(){if(busy)return;if(mode==='demo'){flights=CONFIG.demoFlights;render();return}if(Date.now()<nextRefresh){notice('공개 API 보호를 위해 '+Math.ceil((nextRefresh-Date.now())/1000)+'초 후 다시 조회해 주세요.');return}busy=true;nextRefresh=Date.now()+CONFIG.refreshInterval*1000;const current= generation;requestController=new AbortController();$('refresh').disabled=true;$('refresh').textContent='조회 중…';notice('');render();try{let known=[];try{known=JSON.parse(localStorage.getItem('kalradar.knownKALICAO')||'[]')}catch{}const ids=[...new Set([...known,...flights.map(f=>f.id)].filter(id=>/^[a-f0-9]{6}$/i.test(id)))].slice(-500);const r=await fetch(API_BASE+'/api/positions?known='+encodeURIComponent(ids.join(',')),{signal:requestController.signal});const data=await apiJSON(r);if(current!==generation)return;if(!r.ok)throw Error(data.error||'조회에 실패했습니다.');flights=retainRoutes(data.flights,flights);recordTracks(flights);try{localStorage.setItem('kalradar.knownKALICAO',JSON.stringify([...new Set([...ids,...flights.map(f=>f.id)].filter(id=>/^[a-f0-9]{6}$/i.test(id)))].slice(-500)));if(flights.length)localStorage.setItem('kalradar.lastFlights',JSON.stringify(flights));localStorage.setItem('kalradar.savedAt',data.updated)}catch{}provider=data.provider;scope=data.scope;updated=new Date(data.updated);if(!flights.some(f=>f.id===selected))selected=flights[0]?.id??null;notice(data.notice||'');render();void preloadRoutes();if(selected)await loadRoute(selected)}catch(e){if(current===generation&&e.name!=='AbortError')notice(e.message+(flights.length?' 이전 응답을 표시합니다.':''))}finally{if(current===generation){busy=false;$('refresh').disabled=false;$('refresh').textContent='↻ 새로고침';render()}}}
-$('clearSaved').onclick=()=>{try{localStorage.removeItem('kalradar.lastFlights');localStorage.removeItem('kalradar.savedAt');localStorage.removeItem('kalradar.observedTracks.v1');observedTracks={};trailLayer.clearLayers()}catch{}if(provider.includes('저장 항적')){flights=[];selected=null;updated=null;render()}notice('저장 항적을 삭제했습니다.')};$('live').onclick=()=>setMode('live');$('demo').onclick=()=>setMode('demo');$('refresh').onclick=refresh;$('search').oninput=()=>{render();if(!$('search').value.trim())focusSearchMap(flights);if(selected)loadRoute(selected)};$('center').onclick=()=>{if(flights.length)map.fitBounds(flights.map(f=>[f.latitude,f.longitude]),{padding:[45,45],maxZoom:7});else map.setView([35.8,129.5],4)};$('settings').onclick=()=>$('dialog').showModal();$('privacyLink').onclick=e=>{e.preventDefault();$('dialog').showModal()};$('close').onclick=()=>$('dialog').close();render();refresh();updateSchedules();if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){updateSchedules();if(mode==='live'&&Date.now()>=nextRefresh)refresh()}});setInterval(()=>{if(document.visibilityState==='visible'&&!$('dialog').open)render()},30000);if(/\/privacy\/?$/.test(location.pathname))$('dialog').showModal();
-</script></body></html>
-
+ const date=current(),all=board(airport,dir,date),q=query.toUpperCase();
+ const rows=q?all.filter(r=>r.flight.includes(q)||r.other.includes(q)||city(r.other).includes(q)||koCity(r.other).includes(q)||airlineName(r.airline).includes(q)||airlineEn(r.airline).includes(q)):all;
+ const nextIndex=dayOffset===0?rows.findIndex(r=>r.at>=now):-1;
+ $('airport').value=airport;$('otherCol').textContent=dir==='dep'?'DESTINATION':'ORIGIN';
+ const d=new Date(midnight(date)),label=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'short',timeZone:'UTC'}).format(d);
+ $('date').textContent=label+(dayOffset===0?' · 오늘':dayOffset===1?' · 내일':'');
+ $('prev').disabled=dayOffset===0;$('next').disabled=!(coverageEnd(airport)>date&&dayOffset<30);
+ $('dep').setAttribute('aria-pressed',dir==='dep');$('arr').setAttribute('aria-pressed',dir==='arr');
+ rows.forEach((r,i)=>{const s=slot(i),passed=r.at<now,next=i===nextIndex;
+  setFlap(s.t,r.time);setFlap(s.f,pad(r.flight,6));setFlap(s.d,pad(city(r.other),DEST_WIDTH));
+  const remark=passed?(dir==='dep'?'출발 시각 지남':'도착 시각 지남'):next?'다음 편':'예정';
+  s.sub.innerHTML='';const add=(t,c)=>{const e=document.createElement('span');e.textContent=t;if(c)e.className=c;s.sub.append(e)};
+  add(airlineName(r.airline),'airline');add('· '+koCity(r.other));add(r.other,'code');if(r.eq)add('· '+r.eq,'code');if(r.shift)add('· 다음날 도착','shift');add(remark,'remark');
+  s.row.className='row'+(passed?' passed':'')+(next?' next':'');s.row.hidden=false;
+  s.row.setAttribute('role','listitem');s.row.setAttribute('aria-label',r.time+', '+airlineName(r.airline)+' '+r.flight+', '+koCity(r.other)+(dir==='dep'?'행':'발')+', '+remark)});
+ for(let i=rows.length;i<slots.length;i++)slots[i].row.hidden=true;
+ let empty=$('emptyMsg');if(!rows.length){if(!empty){empty=document.createElement('div');empty.id='emptyMsg';empty.className='empty';$('rows').append(empty)}
+  empty.innerHTML='';const b=document.createElement('b');b.textContent=q?'검색 결과가 없습니다':'이 날짜에 공개된 운항편이 없습니다';const s=document.createElement('small');s.textContent=q?'편명(KE033)이나 도시 이름으로 찾아보세요.':'다른 날짜나 공항을 선택해 보세요. 수집된 시간표 범위 밖일 수 있습니다.';empty.append(b,s)}else if(empty)empty.remove();
+ $('foot').textContent=rows.length+'편 · '+T.sources.map(s=>airlineName(s.airline)+' '+s.collectedAt.slice(5)).join(' · ')+' 수집';
+ return nextIndex}
+function scrollToNext(i){const target=i>0?slots[i-1].row:slots[0]?.row;if(target)$('rows').scrollTop=target.offsetTop-$('rows').offsetTop}
+function rerender(){scrollToNext(render())}
+// ---- controls ----
+for(const [label,inKorea] of [['국내 공항',true],['해외 공항',false]]){const g=document.createElement('optgroup');g.label=label;for(const c of airportCodes.filter(c=>KOREAN_AIRPORTS.has(c)===inKorea)){const o=document.createElement('option');o.value=c;o.textContent=c+' '+koCity(c);g.append(o)}if(g.children.length)$('airport').append(g)}
+$('airport').onchange=e=>{airport=e.target.value;dayOffset=0;try{localStorage.setItem('board.airport',airport)}catch{}rerender()};
+$('dep').onclick=()=>{dir='dep';rerender()};$('arr').onclick=()=>{dir='arr';rerender()};
+$('prev').onclick=()=>{dayOffset=Math.max(0,dayOffset-1);rerender()};$('next').onclick=()=>{dayOffset++;rerender()};
+$('search').oninput=e=>{query=e.target.value.trim();render()};
+$('infoBtn').onclick=()=>$('info').showModal();
+$('disclaimer').textContent=CONFIG.disclaimer;$('version').textContent=CONFIG.appName+' '+CONFIG.version;
+for(const s of T.sources){const p=document.createElement('p'),b=document.createElement('b'),a=document.createElement('a');b.textContent=(CONFIG.airlines[s.airline]||[s.airline,s.airline])[1]+' · '+s.collectedAt+' 수집';a.href=s.url;a.textContent='공식 운항 정보 출처';p.append(b,document.createElement('br'),s.note,document.createElement('br'),a);$('sources').append(p)}
+rerender();
+setInterval(()=>{now=Date.now();render()},30000);
+// Gentle periodic re-flip of time digits, row by row, like a settling board.
+if(!reduce)(async()=>{await new Promise(r=>setTimeout(r,6000));for(;;){for(const s of slots){if(s.row.hidden||document.hidden)continue;const box=s.row.getBoundingClientRect();if(box.bottom<0||box.top>innerHeight)continue;setFlap(s.t,[...s.t.children].map(c=>c.textContent).join(''),true);await new Promise(r=>setTimeout(r,450))}await new Promise(r=>setTimeout(r,8000))}})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script>
+</body>
+</html>
